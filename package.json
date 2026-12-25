@@ -1,0 +1,12 @@
+{
+  "name": "azm-1600",
+  "version": "1.14.0",
+  "description": "Azm Drag 1600 - 3D WebGL Drag Racing Game with 8-Player Online Rooms",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
