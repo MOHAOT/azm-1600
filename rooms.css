@@ -1,0 +1,47 @@
+#online{display:flex;align-items:center;justify-content:center;gap:10px;color:#acf0ff;font-size:1em;font-weight:700;border:1px solid #61ddf1a1;background:linear-gradient(110deg,#183e53,#11303d);padding:.55em;border-radius:12px}
+#online svg{width:24px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+#online small{font-weight:400;color:#b2cad3}
+#network{position:fixed;inset:0;z-index:22;background:radial-gradient(circle at 30% 20%,#12253be8,#060b14f4);backdrop-filter:blur(8px);display:grid;place-items:center;padding:12px}
+#network,#network *{touch-action:pan-y;user-select:text}
+#roomPane{width:min(540px,100%);max-height:92dvh;overflow:auto;background:linear-gradient(160deg,#142031f5,#0a111bf8);border:1px solid #61ddf144;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px;box-shadow:0 24px 64px #00000090}
+#roomPane header,#joinPane,#lobbyPane{display:flex;flex-direction:column;gap:10px}
+#roomPane header{flex-direction:row;justify-content:space-between;align-items:center}
+#roomPane header h2{margin:0;font-size:1.3em}
+#roomPane header small,#joinPane small,#gridHint{color:#a8becd;font-size:.86em;line-height:1.5}
+#roomPane input,#roomPane select{width:100%;font:inherit;color:white;background:#09111d;border:1px solid #ffffff30;border-radius:10px;padding:8px 10px}
+#roomPane button{padding:8px 13px;white-space:nowrap}
+#joinPane label,#lobbyPane .pair label{display:flex;flex-direction:column;gap:4px;font-size:.9em}
+.or{text-align:center;color:#93abc0;font-size:.86em}
+.joinLine,.invite,#botPanel,.req{display:flex;gap:8px;align-items:center}
+.joinLine input{text-align:center;letter-spacing:.12em}
+.invite{justify-content:space-between;background:#0c1726;border:1px solid #ffffff20;border-radius:10px;padding:8px 10px}
+.invite strong{font-size:1.15em;letter-spacing:.12em;color:#90ecff;margin-inline-end:auto}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.netCustom{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#ffffff06;border:1px solid #ffffff16;border-radius:12px;padding:10px}
+.netCustom label{display:flex;flex-direction:column;gap:4px;font-size:.84em;color:#c9dceb}
+.netChecks{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:12px;padding-top:2px}
+.netChecks label{flex-direction:row!important;align-items:center;gap:6px!important;cursor:pointer;font-size:.86em;color:#e4f2ff}
+.netChecks input[type=checkbox]{width:16px!important;height:16px;accent-color:var(--hot)}
+#seats,#requests{display:flex;flex-direction:column;gap:6px;max-height:210px;overflow:auto}
+.driver,.req{display:flex;align-items:center;gap:8px;background:#ffffff08;border:1px solid #ffffff18;border-radius:10px;padding:7px 10px}
+.driver.mine{border-color:#78e6ffaa;background:#132a3c}
+.driver b{background:#1d3146;color:#9adfff;border-radius:7px;padding:2px 7px;font-size:.78em;white-space:nowrap}
+.driver span{display:flex;flex-direction:column;margin-inline-end:auto;font-size:.94em}
+.driver small{color:#acc1d1;font-size:.8em}
+.driver em{font-style:normal;font-size:.84em;color:#f3bf66}
+.driver em.ok{color:#56ff9f}
+.req{justify-content:space-between;background:#1c2b3a;border-color:#ff9b5555}
+#waitPane{padding:24px 8px;text-align:center;color:#cfe7f5}
+#netError{min-height:1.2em;margin:0;color:#ff967d;font-size:.9em;text-align:center}
+#botPanel select:first-child{flex:1.4}
+#botPanel select:nth-child(2){flex:1}
+#netBoard{position:absolute;top:16%;right:2%;display:flex;flex-direction:column;gap:4px;min-width:145px;background:#07101ee6;border:1px solid #ffffff24;border-radius:12px;padding:7px 9px;font-size:.78em;direction:rtl}
+#netBoard div{display:flex;align-items:center;gap:6px;white-space:nowrap}
+#netBoard .own{color:#85eaff;font-weight:700}
+#netBoard b,.netMark{width:8px;height:8px;border-radius:50%;flex:none}
+#netBoard em{font-style:normal;color:#ffae7a;font-size:.9em}
+.netMark{position:absolute;top:-2px;transform:translateX(-50%)}
+@media(orientation:portrait){
+ #netBoard{top:26%;right:3%;font-size:11px;min-width:120px}
+ .pair,.netCustom{grid-template-columns:1fr}
+}

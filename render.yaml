@@ -1,0 +1,8 @@
+services:
+  - type: web
+    name: azm-1600
+    runtime: node
+    plan: free
+    buildCommand: ""
+    startCommand: npm start
+    autoDeploy: true
