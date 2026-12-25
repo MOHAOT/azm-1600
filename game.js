@@ -2359,16 +2359,17 @@ function clearMulti(){
 async function prepareMulti(state){
  clearMulti()
  const own=state.grid.find(e=>e.id===state.me)
- const M=multi={saved:{mapId,carId,level,endless,alpine},round:state.round,remotes:[],entries:[],connected:true,host:state.me===state.grid[0].id}
+ const M=multi={saved:{mapId,carId,level,endless,alpine},round:state.round,allowUpgrades:!!state.allowUpgrades,remotes:[],entries:[],connected:true,host:state.me===state.grid[0].id}
  passRequest++
  carId=own.car;level=1
  setLength(false,state.map===3)
  mapId=alpine?0:state.map
  select()
- // Drop spare showroom geometry so four detailed cars fit on phones.
+ // Drop spare showroom geometry so multiple detailed cars fit on phones.
  for(const m of Array.from(pool.keys()))if(m!==fleet[carId]&&m!==rival&&!m.isBot)retireCar(m)
  const tasks=[loadCar(fleet[carId])]
  if(alpine)tasks.push(preloadPass())
+ const multiShades=['#ffbd62','#9eacff','#74ef90','#ff879b','#ffd84d','#c59bff','#63f5ff','#ff9f5a']
  for(const [i,seat] of state.grid.entries()){
   const local=seat.id===state.me
   const m=local?fleet[carId]:shell(seat.car,true)
@@ -2376,10 +2377,11 @@ async function prepareMulti(state){
    m.remote=true;m.root.visible=false;skipWhenHidden(m.root)
    M.remotes.push(m);tasks.push(loadCar(m))
   }
-  const p=driver(seat.car,[0,-1,1,0][i],m)
-  if(i===3)p.d=-7
+  const p=driver(seat.car,[0,-1,1,0,-1,1,0,-1][i%8],m)
+  p.d=-Math.floor(i/3)*7
+  p.mods=Array.isArray(seat.mods)?seat.mods:[0,0]
   p.auto=!!seat.ai;p.skill=seat.skill??1
-  M.entries.push({seat,p,local,sim:local||(seat.ai&&M.host),shade:['#ffbd62','#9eacff','#74ef90','#ff879b'][i]})
+  M.entries.push({seat,p,local,sim:local||(seat.ai&&M.host),shade:multiShades[i%multiShades.length]})
  }
  await Promise.all(tasks)
  if(multi!==M)return
@@ -2388,9 +2390,9 @@ async function prepareMulti(state){
 function beginMulti(state,clock){
  const M=multi
  if(!M||M.round!==state.round||M.playing)return
- M.playing=true;M.target=performance.now()+state.start-Date.now()-clock
+ M.playing=true;M.allowUpgrades=!!state.allowUpgrades;M.target=performance.now()+state.start-Date.now()-clock
  session=state.round;leg=wins=legStart=0;firstMap=mapId
- finish=alpine?20000:1600
+ finish=state.distance||(alpine?20000:1600)
  player=M.entries.find(e=>e.local).p
  bot=M.entries.find(e=>!e.local).p
  for(const e of M.entries){

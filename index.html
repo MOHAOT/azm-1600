@@ -154,7 +154,7 @@ aside{padding:1.6vw 2vw;display:block}
 .hudItem.circle{border-radius:50%;width:82px;height:82px;padding:6px;font-size:.95em}
 .hudItem.dialBox{width:136px;height:126px;border-radius:20px;flex-direction:column;gap:4px}
 @media(max-width:440px){#settingsBtn .lbl{display:none}#tools{gap:4px}#tools button{padding:5px 9px}#hudToolbar .sliders{grid-template-columns:1fr}}
-</style><link rel="stylesheet" href="rooms.css?v=13">
+</style><link rel="stylesheet" href="rooms.css?v=15">
 <canvas id="world"></canvas>
 <section id="menu">
 <div id="logo"><h1>عزم</h1><small id="brand">دراق • ١٦٠٠ متر<br>واحد ضد واحد</small></div>
@@ -164,7 +164,7 @@ aside{padding:1.6vw 2vw;display:block}
 <div id="racePage">
 <div id="setup"><h2>إعداد السباق</h2><button id="historyBtn">سجل الفوز</button></div>
 <div id="modePick"><button id="pass7">الألب ٢٠ كم</button><button id="short" class="on">١٦٠٠ متر</button><button id="long">∞ لا نهائي</button></div>
-<button id="online"><svg viewBox="0 0 24 20" aria-hidden="true"><circle cx="9" cy="6" r="4"/><path d="M2 18v-1a6 6 0 0 1 6-5h2a6 6 0 0 1 6 5v1M16 3a3 3 0 0 1 0 6m2 3a5 5 0 0 1 4 5"/></svg>غرفة أونلاين <small>٢ – ٨ متسابقين</small></button>
+<button id="online"><svg viewBox="0 0 24 20" aria-hidden="true"><circle cx="9" cy="6" r="4"/><path d="M2 18v-1a6 6 0 0 1 6-5h2a6 6 0 0 1 6 5v1M16 3a3 3 0 0 1 0 6m2 3a5 5 0 0 1 4 5"/></svg>غرفة أونلاين P2P <small>WebRTC مباشر • ٢ / ٤ / ٨ لاعبين</small></button>
 <button id="openShop"><span><small>الكراج والتطوير　❮</small><br><b id="selectedName"></b></span><b id="money"></b></button>
 <div id="passNote" hidden>٢٠ كم • اختبار مستقل • غابات وبحيرات ومرتفعات</div><label id="mapLabel">المضمار</label><div class="row" id="maps"></div>
 <label>مستوى المنافس</label><div id="levels" class="row"></div><small id="tip"></small><small id="aiInfo" hidden></small>
@@ -229,22 +229,30 @@ aside{padding:1.6vw 2vw;display:block}
 <section id="result" hidden><article><h2 id="winner"></h2><p id="score"></p><div class="row"><button id="again" class="go">إعادة السباق</button><button id="back">القائمة</button></div></article></section>
 <section hidden id="network" dir="rtl" aria-label="غرفة أونلاين">
  <div id="roomPane">
- <header><div><small id="onlineStatus">سباق خاص • حتى ٤ متسابقين</small><h2 id="onlineTitle">غرفة أونلاين</h2></div><button id="roomExit">رجوع</button></header>
+ <header><div><small id="onlineStatus">اتصال WebRTC مباشر P2P • بدون سيرفر</small><h2 id="onlineTitle">غرفة أونلاين P2P</h2></div><button id="roomExit">رجوع</button></header>
  <div id="joinPane">
   <label>اسمك في السباق<input id="nick" maxlength="14" autocomplete="off" placeholder="اختر اسمًا مستعارًا"></label>
-  <button id="hostRoom" class="go">إنشاء غرفة خاصة</button>
-  <div class="or">أو انضم لأصحابك</div>
+  <button id="hostRoom" class="go">إنشاء غرفة (جهازك هو المستضيف)</button>
+  <div class="or">أو انضم لصاحبك عبر WebRTC</div>
   <div class="joinLine"><input aria-label="رمز الغرفة" id="roomCode" dir="ltr" maxlength="12" placeholder="رمز الغرفة" autocomplete="off" autocapitalize="characters" spellcheck="false"><button id="joinRoom">انضمام</button></div>
-  <small>شارك الرمز مع أصحابك فقط. يقبل صاحب الغرفة كل طلب دخول.</small>
+  <small>يربط أجهزة اللاعبين مباشرة بدون سيرفر: لاعبان (ممتاز للدراق)، ٤ لاعبين (جيد)، ٨ لاعبين (ضغط أعلى).</small>
+  <details id="manualJoinBox" class="manualRtc">
+   <summary>اتصال يدوي مباشر (بدون أي وسيط إنترنت)</summary>
+   <small>إذا حُجب الاتصال التلقائي: الصق كود الدعوة من المستضيف لتوليد كود الرد وإرساله له.</small>
+   <textarea id="guestOfferIn" dir="ltr" rows="2" placeholder="الصق كود دعوة المستضيف (AZM1:...)"></textarea>
+   <div class="manualRow"><button id="guestGenAnswer" type="button">توليد كود الرد</button><button id="guestCopyAnswer" type="button" hidden>نسخ الرد</button></div>
+   <textarea id="guestAnswerOut" dir="ltr" rows="2" readonly hidden placeholder="كود الرد سيظهر هنا"></textarea>
+  </details>
  </div>
- <div hidden id="waitPane">أُرسل طلبك، بانتظار موافقة صاحب الغرفة…</div>
+ <div hidden id="waitPane">أُرسل طلبك للمستضيف عبر WebRTC، بانتظار القبول…</div>
  <div hidden id="lobbyPane">
   <div class="invite"><strong id="inviteCode" dir="ltr"></strong><button id="copyRoom">نسخ الرابط</button><button id="shareRoom">مشاركة</button></div>
+  <div id="p2pNote" class="p2pBadge"></div>
   <div id="requests"></div>
   <div class="pair"><label>سيارتك<select id="netCar" data-names="[&quot;بي إم M3 E30&quot;, &quot;تسلا ٣ • ٢٠١٨&quot;, &quot;بي إم M4&quot;, &quot;أفينتادور&quot;, &quot;سايبرتراك&quot;, &quot;تسلا هايلاند&quot;, &quot;بورشه 911&quot;, &quot;هوراكان EVO&quot;, &quot;فيراري 488&quot;, &quot;فيراري F40&quot;, &quot;كونسبت GT&quot;, &quot;مكلارين F1&quot;]"></select></label><label>المضمار<select id="netMap"><option>الصحراء</option><option>مدينة النيون</option><option>الساحل</option><option>ممر الألب • ٢٠ كم</option></select></label></div>
   <div class="netCustom">
    <label>المسافة<select id="netDist"><option value="1600">١٦٠٠ متر</option><option value="3200">٣٢٠٠ متر</option><option value="5000">٥ كم</option><option value="20000">الألب ٢٠ كم</option></select></label>
-   <label>الحد الأقصى<select id="netMax"><option value="2">٢ متسابقين</option><option value="4">٤ متسابقين</option><option value="6">٦ متسابقين</option><option value="8" selected>٨ متسابقين</option></select></label>
+   <label>عدد اللاعبين (WebRTC)<select id="netMax"><option value="2" selected>٢ لاعبين • مثالي للدراق</option><option value="4">٤ لاعبين • أداء جيد</option><option value="8">٨ لاعبين • ضغط أعلى</option></select></label>
    <div class="netChecks">
     <label><input type="checkbox" id="netUpgrades">تفعيل تطويرات الكراج</label>
     <label><input type="checkbox" id="netAuto">دخول تلقائي بالأكواد</label>
@@ -252,15 +260,22 @@ aside{padding:1.6vw 2vw;display:block}
   </div>
   <div id="seats"></div>
   <div id="botPanel"><select id="botCar" aria-label="سيارة البوت"></select><select id="botLevel" aria-label="مستوى البوت"><option>خفيف</option><option selected>متوسط</option><option>صعب</option><option>ذكاء اصطناعي</option></select><button id="addBot">+ بوت</button></div>
-  <small id="gridHint">حتى ٨ سيارات في صفوف متدرجة. تنتهي الجولة بعد ٥ ثوانٍ من وصول الأول.</small>
+  <details id="manualHostBox" class="manualRtc" hidden>
+   <summary>دعوة لاعب يدوياً (بدون وسيط إنترنت)</summary>
+   <div class="manualRow"><button id="hostGenOffer" type="button">توليد كود دعوة</button><button id="hostCopyOffer" type="button" hidden>نسخ الدعوة</button></div>
+   <textarea id="hostOfferOut" dir="ltr" rows="2" readonly hidden></textarea>
+   <textarea id="hostAnswerIn" dir="ltr" rows="2" hidden placeholder="الصق كود رد اللاعب (AZM2:...)"></textarea>
+   <button id="hostAcceptAnswer" type="button" hidden>ربط اللاعب الآن</button>
+  </details>
+  <small id="gridHint">لاعبان: ممتاز للدراق • ٤ لاعبين: أداء جيد • ٨ لاعبين: يزيد الضغط على الشبكة والجهاز.</small>
   <button id="launchRoom" class="go"></button>
-  <button id="cancelRound" hidden>إلغاء التجهيز</button>
+  <button id="cancelRound" hidden>إغلاق التجهيز</button>
  </div>
  <p id="netError" role="status"></p>
  </div>
 </section>
-<script src="rooms.js?v=14" defer></script>
-<script src="three.min.js"></script><script src="game.js?v=14"></script></html>
+<script src="rooms.js?v=15" defer></script>
+<script src="three.min.js"></script><script src="game.js?v=15"></script></html>
 <!--Copyright 2009 The Cairo Project Authors (https://github.com/Gue3bara/Cairo)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.

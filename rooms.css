@@ -35,6 +35,12 @@
 #netError{min-height:1.2em;margin:0;color:#ff967d;font-size:.9em;text-align:center}
 #botPanel select:first-child{flex:1.4}
 #botPanel select:nth-child(2){flex:1}
+.p2pBadge{font-size:.82em;color:#8bf0d0;background:#0e272a;border:1px solid #3ce0b044;border-radius:9px;padding:6px 10px;text-align:center}
+.p2pBadge.warn{color:#ffd08a;background:#2a1f0e;border-color:#ff9b4244}
+.manualRtc{background:#ffffff07;border:1px solid #ffffff1c;border-radius:11px;padding:8px 10px;display:flex;flex-direction:column;gap:8px;font-size:.85em}
+.manualRtc summary{cursor:pointer;color:#9edfff;font-weight:700}
+.manualRtc textarea{width:100%;font:inherit;font-size:.84em;color:#dff6ff;background:#070d17;border:1px solid #ffffff2b;border-radius:8px;padding:6px 8px;resize:vertical;word-break:break-all}
+.manualRow{display:flex;gap:8px;flex-wrap:wrap}
 #netBoard{position:absolute;top:16%;right:2%;display:flex;flex-direction:column;gap:4px;min-width:145px;background:#07101ee6;border:1px solid #ffffff24;border-radius:12px;padding:7px 9px;font-size:.78em;direction:rtl}
 #netBoard div{display:flex;align-items:center;gap:6px;white-space:nowrap}
 #netBoard .own{color:#85eaff;font-weight:700}
